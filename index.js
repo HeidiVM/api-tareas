@@ -28,6 +28,12 @@ app.post('/tasks', (req, res) => {
     tasks.push(newTask);
     res.status(201).json(newTask);
 });
+// Eliminar tarea
+app.delete('/tasks/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+    tasks = tasks.filter(task => task.id !== id);
+    res.json({ message: 'Tarea eliminada' });
+});
 
 app.listen(3000, () => {
     console.log('Servidor corriendo en http://localhost:3000');
